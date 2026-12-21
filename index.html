@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f3ee">
-<title>Briefly 2.9.7 — Design research</title>
+<title>Briefly 2.9.8 — Design research</title>
 <style>
   :root { color-scheme: light; --ink:#252b26; --muted:#757970; --line:#e5e5dc; --paper:#f7f6f1; --card:#fff; --accent:#365a43; --orange:#eea96d; }
   * { box-sizing:border-box; }
@@ -230,6 +230,43 @@
 .angle-list{flex-wrap:nowrap;overflow-x:auto;}
 .angle-list .arrow{flex:0 0 auto;white-space:nowrap;margin-left:4px;}
 .mascot-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.mascot-grid .visual-preview,.mascot-grid .visual-image{aspect-ratio:4/3!important}.mascot-grid img{width:100%;aspect-ratio:4/3;object-fit:cover!important}.mascot-style-filters,.pattern-studies .angle-list{flex-wrap:wrap!important}.pattern-studies{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}.pattern-surface{display:flex;gap:18px;padding:12px;align-items:center}.pattern-box,.pattern-bag{width:45%;height:95px;background-size:75px;display:grid;place-items:center;box-shadow:4px 6px 10px #0003;color:white;text-shadow:0 1px 4px black}.pattern-bag{transform:skewY(-9deg)}.web-link-row{display:grid;gap:4px;border-bottom:1px solid var(--line);padding:9px 0}.visual-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}@media(max-width:540px){.mascot-grid{grid-template-columns:1fr!important}}
+
+  /* Bauhaus visual system: primary colors, hard edges and geometric marks. */
+  :root { --ink:#171717; --muted:#575757; --line:#171717; --paper:#f4f0e5; --card:#fffdf7; --accent:#d9271c; --orange:#f2c230; }
+  body { font-family:Arial,Helvetica,sans-serif; }
+  .sidebar { background:#eee8d8; border-right:2px solid var(--ink); }
+  .brand { margin-bottom:44px; }
+  .brand-mark { position:relative; border-radius:0; width:44px; height:44px; background:#d9271c; color:transparent; font-size:0; overflow:hidden; }
+  .brand-mark::before { content:''; position:absolute; width:19px; height:19px; border-radius:50%; background:#174da1; left:5px; top:5px; }
+  .brand-mark::after { content:''; position:absolute; width:19px; height:19px; background:#f2c230; right:5px; bottom:5px; }
+  .brand-name span { color:#d9271c!important; }
+  .section-label,.column-heading { color:#174da1; }
+  textarea,select,.category-toolbar input { border:2px solid var(--ink); border-radius:0; background:#fffdf7; }
+  .primary,.filter.active,.nav-button.active,.secondary.live-gallery { background:#d9271c; border-radius:0; color:#fff; }
+  .primary:hover,.secondary.live-gallery:hover { background:#b51f17; }
+  .secondary,.sample,.nav-button,.keyword-jump-link,.filter { border-radius:0; }
+  .sample { border:1px solid var(--ink); color:var(--ink); }
+  .workspace { background:var(--paper); }
+  h1 { font-family:Arial,Helvetica,sans-serif; font-weight:800; letter-spacing:-2.2px; }
+  .summary strong { color:#174da1; font-family:Arial,Helvetica,sans-serif; font-weight:800; }
+  .filters { border-bottom:2px solid var(--ink); }
+  .keyword-card { border:2px solid var(--ink); border-radius:0; background:var(--card); box-shadow:5px 5px 0 #171717; }
+  .kw-header { background:#f2c230!important; border-bottom:2px solid var(--ink); padding:18px 20px; }
+  .kw-header .dot { border-radius:0; background:#d9271c!important; transform:rotate(45deg); }
+  .kw-title h2 { font-size:24px; font-weight:800; letter-spacing:-.7px; }
+  .brief-read { background:#fffdf7; border-bottom:1px solid #171717; color:#292929; }
+  .inside { grid-template-columns:minmax(0,1fr) minmax(230px,30%); }
+  .table-links { background:#eee8d8; border-left:2px solid var(--ink); }
+  .column-heading { letter-spacing:1.2px; }
+  .visual-card,.palette-card,.font-card,.attribute-section,.icon-tile,.paid-resource,.category-toolbar,.empty { border:1.5px solid var(--ink); border-radius:0; }
+  .visual-frame { background:#174da1; }
+  .image-tag,.access-badge,.license-badge,.angle-list button { border-radius:0; }
+  .angle-list button { border-color:var(--ink); background:#fffdf7; color:#174da1; }
+  .palette-card header { background:#f2c230; border-bottom:1px solid var(--ink); }
+  .keyword-jump-link { border-color:var(--ink); }
+  .keyword-jump-link.active { background:#174da1; border-color:#174da1; }
+  .empty { background:#fffdf7; box-shadow:5px 5px 0 #171717; }
+  @media(max-width:760px) { .sidebar { border-right:0; border-bottom:2px solid var(--ink); } .keyword-card { box-shadow:3px 3px 0 #171717; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23365a43'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-size='18' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E">
@@ -238,7 +275,7 @@
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">✳</div><div><div class="brand-name">briefly<span style="color:#a77c58">.</span></div><div class="brand-sub">Design research workspace · 2.9.7</div></div></div>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">✳</div><div><div class="brand-name">briefly<span style="color:#a77c58">.</span></div><div class="brand-sub">Design research workspace · 2.9.8</div></div></div>
     <form id="brief-form" class="form-block">
       <div class="section-label">Your brief</div>
       <h2><label for="keywords">What are you researching?</label></h2>
@@ -255,7 +292,7 @@
         <label class="connection-label"><input type="checkbox" id="design-search-enabled" disabled> Paid / connected web and photo search</label>
         <div class="option-row"><button type="button" class="plain" id="connect-sources">Enter your Briefly key</button></div>
         <p class="connection-note" id="connection-status">Free previews · offline catalog + public image, icon and video libraries. No key needed.</p>
-        <p class="connection-note" style="margin-top:6px"><a href="./download/Briefly-2.9.7.zip" download="Briefly-2.9.7.zip" style="color:#365a43;font-weight:650">Download app (offline ZIP)</a></p>
+        <p class="connection-note" style="margin-top:6px"><a href="./download/Briefly-2.9.8.zip" download="Briefly-2.9.8.zip" style="color:#365a43;font-weight:650">Download app (offline ZIP)</a></p>
       </div>
       <div class="samples" aria-label="Example briefs">
         <button class="sample" type="button" data-example="Botanical, Wellness, Growth">Nature &amp; wellness</button>
@@ -291,7 +328,7 @@
 <dialog class="image-dialog connection-dialog" id="gallery-dialog"><h2>Live search websites</h2><p>Choose a research website to open results for your current brief.</p><div id="gallery-links" class="direct-links" style="max-height:60vh;overflow:auto"></div><button class="plain" type="button" id="gallery-close">Close</button></dialog>
 <dialog class="image-dialog connection-dialog" id="source-dialog"><h2>Connected search</h2><p>Enter your Briefly key to search connected web and photography sources.</p><form id="source-form"><label for="source-code">Briefly key</label><input id="source-code" type="password" autocomplete="off"><button class="primary" type="submit">Connect</button><button class="plain" id="source-cancel" type="button">Cancel</button></form></dialog>
 <dialog class="image-dialog mood-dialog" id="mood-dialog" aria-label="Keyword mood board"><div class="dialog-top"><strong id="mood-title"></strong><button type="button" class="dialog-close" id="mood-close" aria-label="Close mood board">×</button></div><div id="mood-content" class="mood-grid"></div><div class="mood-actions"><button type="button" class="secondary" id="mood-save">Save board file</button><button type="button" class="secondary" id="mood-png">Export PNG</button><button type="button" class="secondary" id="mood-pdf">Export PDF</button><button type="button" class="plain" id="mood-reset">Reset from results</button><span id="mood-status" class="table-note"></span></div></dialog>
-<dialog class="image-dialog mood-dialog" id="mentor-dialog" aria-label="Designers I trust"><div class="dialog-top"><strong>Settings · Designers I trust · Briefly 2.9.7</strong><button type="button" class="dialog-close" id="mentor-close" aria-label="Close settings">×</button></div><div style="padding:16px"><p class="table-note">Edit trusted designers. Enter a name, their official website and disciplines. Changes are saved in this app.</p><div class="category-toolbar"><input id="mentor-name" placeholder="Designer or studio name"><input id="mentor-domain" placeholder="Official domain or website"><input id="mentor-discipline" placeholder="Disciplines (optional)"><button type="button" id="mentor-add" class="secondary">Add designer</button></div><div id="mentor-list" style="max-height:32vh;overflow:auto;margin-top:10px"></div><details><summary class="group-link-toggle">Edit all mentor details (JSON)</summary><textarea id="mentor-json" aria-label="Editable mentors JSON"></textarea><button type="button" class="secondary" id="mentor-apply-json">Apply JSON changes</button></details><div class="mood-actions"><button type="button" class="secondary" id="mentor-download">Export mentors.json</button><span id="mentor-status" class="table-note"></span></div></div></dialog>
+<dialog class="image-dialog mood-dialog" id="mentor-dialog" aria-label="Designers I trust"><div class="dialog-top"><strong>Settings · Designers I trust · Briefly 2.9.8</strong><button type="button" class="dialog-close" id="mentor-close" aria-label="Close settings">×</button></div><div style="padding:16px"><p class="table-note">Edit trusted designers. Enter a name, their official website and disciplines. Changes are saved in this app.</p><div class="category-toolbar"><input id="mentor-name" placeholder="Designer or studio name"><input id="mentor-domain" placeholder="Official domain or website"><input id="mentor-discipline" placeholder="Disciplines (optional)"><button type="button" id="mentor-add" class="secondary">Add designer</button></div><div id="mentor-list" style="max-height:32vh;overflow:auto;margin-top:10px"></div><details><summary class="group-link-toggle">Edit all mentor details (JSON)</summary><textarea id="mentor-json" aria-label="Editable mentors JSON"></textarea><button type="button" class="secondary" id="mentor-apply-json">Apply JSON changes</button></details><div class="mood-actions"><button type="button" class="secondary" id="mentor-download">Export mentors.json</button><span id="mentor-status" class="table-note"></span></div></div></dialog>
 
 
 <script type="text/plain" id="image-check-license">Briefly 2.6 image-check components
@@ -751,7 +788,7 @@ SOFTWARE.
   <script src="assets/brief-keyword-taxonomy.js"></script>
 <script>
   'use strict';
-  const APP_VERSION = '2.9.7';
+  const APP_VERSION = '2.9.8';
   const byId = id => document.getElementById(id);
   const e = value => encodeURIComponent(value);
   const slug = value => e(value.toLowerCase().trim().replace(/\s+/g, '-'));
@@ -1238,7 +1275,7 @@ SOFTWARE.
   function bundleImages(key){const bundle=curatedCatalog.bundles?.[normalizedText(key)];return (bundle?.items||[]).map(id=>curatedCatalog.images?.[id]).filter(image=>image&&!isSyntheticStudy(image));}
   function curatedImagesForBrief(item){
     const brief=item.brief||parseDesignBrief(item.keyword,item.perspective),seen=new Set(),images=[],tried=new Set();
-    const curatedOk=image=>appropriateReference(image)&&hasReadableTitle(image)&&!excludedTitleWords.test(titleText(image))&&(requestsLogos(brief.raw)||!logoTitleWords.test(titleText(image)))&&(!brief.styles.includes('bauhaus')||/\b(bauhaus|dessau|weimar|gropius|itten|kandinsky|moholy|bayer|breuer)\b/i.test(normalizedText(titleText(image)+' '+imageDescriptionText(image))));
+    const curatedOk=image=>appropriateReference(image)&&hasReadableTitle(image)&&!excludedTitleWords.test(titleText(image))&&(requestsLogos(brief.raw)||!logoTitleWords.test(titleText(image)))&&(!brief.styles.includes('bauhaus')||/\bbauhaus\b/i.test(titleText(image)+' '+imageDescriptionText(image)));
     const add=(key,part,trustBundle=false)=>{key=normalizedText(key);if(!key||key.includes('mascot')||tried.has(key))return;tried.add(key);for(const image of bundleImages(key)){const id=canonicalImageKey(image);if(!id||seen.has(id))continue;if(!(trustBundle?curatedOk(image):isBriefRelevant({...image,referencePart:part},brief)))continue;seen.add(id);images.push({...image,referencePart:`${part} · ${key}`,researchAngle:part.includes('Subject + medium')?'Subject & medium':image.researchAngle||imageAttribute(image),searchQuery:key,offline:true,relevance:100-images.length/100});}};
     if(brief.explicitMedium||item.perspective!=='all'){add(brief.q2,'Subject + medium + style',true);if(images.length<2)add(brief.q1,'Subject + medium',true);if(images.length<2)add(brief.raw,'Subject + medium',true);}else add(item.keyword,'Exact keyword',true);
     if(!images.length){add(brief.medium,'Medium only',true);if(!brief.explicitMedium||['illustration','photo','type','graphic'].includes(brief.discipline)){add(brief.subject,'Subject',true);for(const style of brief.styles)add(style,'Style',true);}}
@@ -2093,7 +2130,7 @@ SOFTWARE.
     if(!subjectWords(brief).length&&!(pattern?pattern.test(text):subjectWordEvidence(text,medium)))return false;
     const mediumText=normalizedText(titleText(image)+' '+imageDescriptionText(image)+' '+(image.projectDescription||''));const actualPhoto=brief.discipline==='photo'&&!drawingEvidence.test(primarySubjectText(image,brief))&&(image.manuallyVerifiedSubject||image.pixelVerifiedSubject||/iNaturalist|Pexels|Unsplash|Wikimedia Commons|Flickr|Pixabay/i.test(image.source||''));const actualIllustration=brief.discipline==='illustration'&&medium==='illustration'&&/OpenMoji|Openclipart/i.test(image.source||'');if((brief.explicitMedium||!brief.broad&&brief.discipline!=='all')&&!actualPhoto&&!actualIllustration&&!(pattern?pattern.test(mediumText):wordEvidence(mediumText,medium)))return false;if(brief.discipline==='packaging'&&(!mediumEvidence.packaging.test(normalizedText((image.title||'')+' '+(image.description||'')))||/\b(compost|on the ground|non recyclable|employees packaging)\b/.test(title)&&!/\b(waste|sustainability|recycling|compost|recyclable)\b/.test(normalizedText(brief.raw))))return false;if(brief.medium==='mascot'){const mt=normalizedText((image.title||'')+' '+(image.projectTitle||''));const md=normalizedText(image.description||'');if(!/\b(mascot\w*|logo\w*|character\w*|cartoon\w*|emblem\w*|illustration\w*|avatar\w*)\b/.test(mt))return false;if(/\b(secretary|senator|president|governor|mayor|deputy|general|colonel|admiral|minister|official|white house|pentagon|greets?|speaks|attends|poses?|meets|addresses|shakes hands|rally|ceremony)\b/.test(mt+' '+md))return false;}
     if(brief.styles.includes('arabic')&&core===medium&&!/\b(arabic|arab|kufic|naskh|thuluth|islamic calligraphy|bilingual)\b/.test(text))return false;
-    if(brief.styles.includes('bauhaus')&&!/\b(bauhaus|dessau|weimar|gropius|itten|kandinsky|moholy|bayer|breuer)\b/i.test(text))return false;
+    if(brief.styles.includes('bauhaus')&&!/\bbauhaus\b/i.test(titleText(image)+' '+imageDescriptionText(image)))return false;
     return true;
   }
   function relevanceScore(item,keyword,context,searchRank,options={}) {
@@ -2144,8 +2181,9 @@ SOFTWARE.
   function referenceTierName(tier){return ['Design press','Openverse','Other relevant sources','Wikimedia Commons'][tier];}
   function rankVisualReferences(item,candidates){
     const unique=new Map();for(const image of candidates instanceof Map?candidates.values():candidates){if(isSyntheticStudy(image)||(!image.offline&&!isBriefRelevant(image,item.brief)))continue;const key=canonicalImageKey(image);if(!key)continue;const former=unique.get(key);if(!former||referenceTier(image)<referenceTier(former)||referenceTier(image)===referenceTier(former)&&(image.relevance||0)>(former.relevance||0))unique.set(key,image);}
-    const byProject=new Map();for(const image of unique.values()){const name=normalizedText(image.projectTitle||image.title||'').replace(/\s+[0-9a-f]{6,}.*$/i,'').replace(/\s+\d{6,}.*$/,'').trim();const key=image.professionalPreview&&image.projectTitle&&image.link?'project:'+image.link.split(/[?#]/)[0]:image.projectTitle&&name.length>=3?name+':'+referenceTier(image):'u:'+canonicalImageKey(image);const former=byProject.get(key);if(!former||(image.relevance||0)>(former.relevance||0))byProject.set(key,image);}const priority=image=>referencePriority(image,item.brief);const poseBonus=image=>item.brief.broad?Math.min(36,new Set((titleText(image)+' '+imageDescriptionText(image)).match(/\b(standing|sitting|walking|howling|snarling|roaring|jumping|sleeping|front|side|profile|three quarter|back|head|face|eyes|paw|claw|tail|teeth|fur|cub|adult|calm|angry|friendly|tongue|close up)\b/g)||[]).size*8):0;const ranked=[...byProject.values()].sort((a,b)=>priority(a)-priority(b)||((b.relevance||0)+poseBonus(b))-((a.relevance||0)+poseBonus(a))||(a.searchRank||0)-(b.searchRank||0));const pressCounts=new Map();for(const image of ranked)if(isDesignPress(image)){const name=imageSourceName(image);pressCounts.set(name,(pressCounts.get(name)||0)+1);}const cap=item.brief.broad?Math.max(120,item.imageLimit||1000):[...pressCounts.values()].some(count=>count>=15)?6:12;let commons=0;
-    return ranked.filter(image=>!isCommonsImage(image)||commons++<cap).slice(0,item.imageLimit||1000);
+    const byProject=new Map([...unique.values()].map(image=>[canonicalImageKey(image),image]));const priority=image=>referencePriority(image,item.brief);const poseBonus=image=>item.brief.broad?Math.min(36,new Set((titleText(image)+' '+imageDescriptionText(image)).match(/\b(standing|sitting|walking|howling|snarling|roaring|jumping|sleeping|front|side|profile|three quarter|back|head|face|eyes|paw|claw|tail|teeth|fur|cub|adult|calm|angry|friendly|tongue|close up)\b/g)||[]).size*8):0;const ranked=[...byProject.values()].sort((a,b)=>priority(a)-priority(b)||((b.relevance||0)+poseBonus(b))-((a.relevance||0)+poseBonus(a))||Math.max(b.width||0,b.height||0)-Math.max(a.width||0,a.height||0)||(a.searchRank||0)-(b.searchRank||0));const pressCounts=new Map();for(const image of ranked)if(isDesignPress(image)){const name=imageSourceName(image);pressCounts.set(name,(pressCounts.get(name)||0)+1);}const cap=item.brief.broad?Math.max(120,item.imageLimit||1000):[...pressCounts.values()].some(count=>count>=15)?6:12;let commons=0;const seenTitles=new Set(),seenFiles=new Set(),deduped=[];
+    for(const image of ranked){if(isCommonsImage(image)&&commons++>=cap)continue;const titleKey=normalizedText(titleText(image));const fileId=String(image.fileId||image.file_id||image.id||'').trim();let fileKey='';if(fileId){let host='';try{host=new URL(image.link||image.original||image.full||image.preview).hostname.toLowerCase();}catch{}fileKey=(host||String(image.source||image.provider||'')).toLowerCase()+':'+fileId.toLowerCase();}if((titleKey&&seenTitles.has(titleKey))||(fileKey&&seenFiles.has(fileKey)))continue;if(titleKey)seenTitles.add(titleKey);if(fileKey)seenFiles.add(fileKey);deduped.push(image);}
+    return deduped.slice(0,item.imageLimit||1000);
   }
   function setVisualResults(item,candidates){item.referencePool=candidates instanceof Map?candidates:new Map(candidates.map(image=>[canonicalImageKey(image),image]));const sourceImages=[...item.referencePool.values()];rememberMoreSources(item,sourceImages);scheduleItemVision(item,sourceImages);item.images=rankVisualReferences(item,approvedPixelReferences(item,sourceImages));item.freeImages=item.images.filter(isFreeLicensed);item.socialImages=item.images.filter(isSocialReference);rebalanceAssetCommons(item);}
   function imagePool(item){return new Map(item.referencePool||item.images.map(image=>[canonicalImageKey(image),image]));}
@@ -2326,6 +2364,7 @@ SOFTWARE.
     Promise.all(Array.from({length:Math.min(pending.length,2)},worker));
   }
   function startResearch(keywords,remember=true,initialFilter=null) {
+    const uniqueKeywords=[];const keywordKeys=new Set();for(const value of keywords){const keyword=String(value??'').replace(/\s+/g,' ').trim();const key=keyword.normalize('NFKC').toLocaleLowerCase();if(!keyword||keywordKeys.has(key))continue;keywordKeys.add(key);uniqueKeywords.push(keyword);}keywords=uniqueKeywords;
     if(keywords.length>MAX_KEYWORDS) {notify(`Enter no more than ${MAX_KEYWORDS} keywords.`);return;}
     for(const item of state.items){item.galleryObserver?.disconnect();for(const asset of Object.values(item.extraAssets||{}))asset.observer?.disconnect();}
     for(const controller of state.controllers)controller.abort();state.controllers.clear();state.generation++;
