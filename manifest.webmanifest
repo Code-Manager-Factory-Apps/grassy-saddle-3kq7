@@ -1,0 +1,15 @@
+{
+  "name": "Briefly",
+  "short_name": "Briefly",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#365a43",
+  "background_color": "#f6f5f0",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
