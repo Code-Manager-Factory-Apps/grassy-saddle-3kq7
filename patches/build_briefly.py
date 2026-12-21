@@ -17,6 +17,7 @@ if str(PATCHES_DIR) not in sys.path:
 from part1_parade import apply_part1, apply_version  # noqa: E402
 from part2_social_engine import apply_social_engine  # noqa: E402
 from part2_social_ui import apply_social_ui  # noqa: E402
+from externalize_payloads import externalize_payloads  # noqa: E402
 from verify_briefly import verify_html  # noqa: E402
 
 
@@ -62,6 +63,8 @@ def build_briefly(
 
     html, counts_engine = apply_social_engine(html)
     all_counts["part2_social_engine"] = counts_engine
+
+    html = externalize_payloads(html, out_dir)
 
     for stage, stage_counts in all_counts.items():
         for key, count in stage_counts.items():
